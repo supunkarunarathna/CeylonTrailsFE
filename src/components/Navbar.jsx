@@ -63,9 +63,6 @@ export default function Navbar() {
           ))}
           {user ? (
             <>
-              {isAdmin && (
-                <NavLink to="/admin/itineraries" onClick={() => setOpen(false)}>Admin</NavLink>
-              )}
               {/* "My Trips" (/dashboard) is hidden for regular users for now -
                   it'll come back once that feature is ready to ship. The page
                   and route still exist, just not linked from the nav. */}
@@ -77,6 +74,7 @@ export default function Navbar() {
                   aria-haspopup="true"
                   aria-expanded={userMenuOpen}
                 >
+                  {isAdmin && 'Admin: '}
                   {user.name?.split(' ')[0] || user.name}
                   <span className="navbar-user-caret">▾</span>
                 </button>
